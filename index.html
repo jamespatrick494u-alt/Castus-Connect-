@@ -3,132 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Castus Connect - Audio & Video Call</title>
+<title>Castus Connect</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f2f0fa;padding-bottom:80px}
-.top{background:linear-gradient(135deg,#3b0a6b,#2a0a5e);color:#fff;padding:14px;border-bottom:3px solid #FFD700;position:sticky;top:0;z-index:20}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f2f5;padding-bottom:85px;color:#111}
+.top{background:linear-gradient(135deg,#4c1d95,#6d28d9);color:#fff;padding:14px 16px 28px;position:sticky;top:0;z-index:20;border-radius:0 0 28px 28px;box-shadow:0 4px 20px rgba(76,29,149,.35)}
 .top-row{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:900}.logo small{display:block;font-size:11px;letter-spacing:6px;color:#FFD700}.logo .c{color:#FFD700;font-size:32px}
-.icon{width:42px;height:42px;border:1.5px solid rgba(255,255,255,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;cursor:pointer}
-.badge{position:absolute;top:-4px;right:-4px;background:#FFD700;color:#000;font-size:11px;font-weight:900;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.search-row{display:flex;gap:10px;margin-top:12px}.search{flex:1;background:#fff;border-radius:25px;padding:11px 14px;display:flex;gap:8px;color:#777}.search input{border:none;outline:none;flex:1;font-size:15px}
-.phone{max-width:480px;margin:auto;background:#fff;min-height:100vh}
-.stories{display:flex;gap:14px;overflow-x:auto;padding:14px}.story{text-align:center;flex-shrink:0}.story-img{width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#7c3aed,#f59e0b,#ec4899);display:flex}.story-img div{width:100%;height:100%;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:22px}.story span{font-size:12px;font-weight:600}
-.card{padding:14px;border-bottom:6px solid #f2f0fa}.composer{display:flex;gap:10px;align-items:center}.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#4b0082,#FFD700);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;flex-shrink:0}.composer input{flex:1;background:#f1f0f8;border:none;padding:13px 16px;border-radius:25px;outline:none}.post-actions{display:flex;justify-content:space-around;margin-top:12px;border-top:1px solid #eee;padding-top:12px}.post-actions button{background:none;border:none;font-weight:600}
-.post-head{display:flex;gap:10px;align-items:center}.post-img{width:100%;margin-top:12px;border-radius:4px;max-height:420px;object-fit:cover}.counts{display:flex;justify-content:space-between;font-size:13px;color:#666;margin-top:10px}.like-row{display:flex;justify-content:space-around;border-top:1px solid #eee;margin-top:10px;padding-top:10px}.like-row button{background:none;border:none;font-weight:700;cursor:pointer}.btn{background:#4b0082;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer}.btn.gold{background:#FFD700;color:#000}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:8px 5px 12px;border-top:1px solid #eee;z-index:30}.bottom button{background:none;border:none;cursor:pointer;font-size:11px;font-weight:700;color:#666;display:flex;flex-direction:column;align-items:center}.bottom .plus{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#6d28d9,#a855f7);color:#fff;font-size:32px;border:3px solid #FFD700;margin-top:-28px}
-.chatbox{display:none;padding:14px}.msg{max-width:75%;padding:9px 12px;border-radius:14px;margin:8px 0;font-size:14px}.msg.me{background:#4b0082;color:#fff;margin-left:auto}.msg.them{background:#eee}
-.call-btn{width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;font-size:18px;color:#fff}.call-btn.audio{background:#00c853}.call-btn.video{background:#6d28d9}
-
-/* === CALL SCREENS - EXACTLY LIKE PICTURES === */
-#callScreen{display:none;position:fixed;inset:0;z-index:100;color:#fff;overflow:hidden}
-#callScreen.video-mode{background:#000}
-#callScreen.audio-mode{background:linear-gradient(180deg,#2e1065,#4c1d95 45%,#1e1b4b)}
-.call-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
-.call-top b{font-size:18px}.call-top small{color:#FFD700;font-size:11px;letter-spacing:3px}
-.call-top .pill{font-size:11px;border:1px solid rgba(255,255,255,.5);padding:5px 10px;border-radius:15px}
-.video-area{position:relative;height:62vh;margin:0 12px;border-radius:18px;overflow:hidden;background:#111}
-.video-area video{width:100%;height:100%;object-fit:cover}
-.video-name{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:20px;font-size:13px}
-.video-timer{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:6px 14px;border-radius:20px;font-size:13px}
-.self-view{position:absolute;right:12px;bottom:12px;width:110px;height:150px;border-radius:14px;overflow:hidden;border:2px solid #FFD700;background:#222}
-.self-view video{width:100%;height:100%;object-fit:cover}
-.audio-center{text-align:center;padding:20px 10px 5px}
-.audio-avatar{width:170px;height:170px;margin:10px auto;border-radius:50%;padding:5px;background:linear-gradient(45deg,#FFD700,#a855f7,#FFD700);display:flex;animation:pulse 1.8s infinite}
-.audio-avatar div{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:70px;font-weight:900;color:#fff;border:4px solid #2e1065}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,215,0,.5)}100%{box-shadow:0 0 0 25px rgba(255,215,0,0)}}
-.wave{display:flex;justify-content:center;gap:5px;margin:14px 0;height:28px;align-items:end}
-.wave span{width:5px;background:#FFD700;border-radius:3px;animation:wave 0.8s infinite alternate}
-.wave span:nth-child(1){height:10px}.wave span:nth-child(2){height:22px}.wave span:nth-child(3){height:30px}.wave span:nth-child(4){height:22px}.wave span:nth-child(5){height:10px}
-@keyframes wave{from{height:8px}to{height:30px}}
-.call-controls{display:flex;justify-content:center;gap:14px;margin:18px 10px 8px;flex-wrap:wrap}
-.ctl{width:64px;text-align:center}.ctl button{width:60px;height:60px;border-radius:50%;border:none;font-size:24px;cursor:pointer;background:rgba(255,255,255,.18);color:#fff}.ctl span{display:block;font-size:11px;margin-top:5px;color:#ddd}
-.ctl.end button{background:#e53935;width:70px;height:70px;font-size:30px}
-.ctl.gold button{background:#FFD700;color:#000}
-.call-bottom{text-align:center;font-size:11px;color:#aaa;padding:6px}
+.logo{font-weight:900;font-size:24px;letter-spacing:.5px;line-height:1}
+.logo i{display:block;font-weight:700;font-size:17px;color:#fbbf24;font-family:cursive}
+.gold-line{height:3px;background:#fbbf24;width:90px;border-radius:10px;margin-top:4px}
+.top-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;position:relative}
+.badge{position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:14px 12px 0}
+.story{text-align:center;min-width:68px;cursor:pointer}
+.story img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #a855f7;padding:2px;background:#fff}
+.story b{font-size:12px;display:block;margin-top:4px}
+.card{background:#fff;margin:14px 12px 0;padding:14px;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.post-top{display:flex;gap:10px;align-items:center}
+.ava{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.post-input{flex:1;background:#f3e8ff;border-radius:20px;padding:12px 14px;color:#555;cursor:pointer;font-size:14px}
+.post-btns{display:flex;justify-content:space-around;margin-top:12px;border-top:1px solid #eee;padding-top:11px}
+.post-btns button{border:none;background:none;font-size:14px;font-weight:700;cursor:pointer}
+textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;font-size:15px;outline:none;resize:none;margin-top:10px}
+.btn-purple{background:#7c3aed;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:800;width:100%;cursor:pointer;margin-top:10px;font-size:15px}
+.post-head{display:flex;gap:10px;align-items:center}
+.post-head small{color:#777}
+.post-img{width:100%;border-radius:14px;margin-top:10px;display:block}
+.tag{background:#f3e8ff;color:#6d28d9;font-size:12px;padding:5px 10px;border-radius:20px;font-weight:700;display:inline-block;margin-top:8px}
+.like-row{display:flex;justify-content:space-around;border-top:1px solid #eee;margin-top:12px;padding-top:10px}
+.like-row button{border:none;background:none;font-size:14px;font-weight:700;cursor:pointer;color:#555}
+.like-row button.liked{color:#7c3aed}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 12px;border-top:1px solid #eee;z-index:30}
+.nav button{border:none;background:none;font-size:12px;color:#666;cursor:pointer;position:relative}
+.nav button.active{color:#6d28d9;font-weight:800}
+.nav b{font-size:18px;display:block}
+.page{display:none}.page.active{display:block}
+.row{display:flex;gap:10px;align-items:center}
+.btn-small{background:#7c3aed;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.btn-grey{background:#eee;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;padding:18px}
+.modal-box{background:#fff;border-radius:18px;padding:20px;max-height:85vh;overflow:auto}
+.modal-box h3{margin-bottom:10px;color:#4c1d95}
+.modal-box p{font-size:14px;line-height:1.6;margin-bottom:10px;color:#333}
+.footer{text-align:center;font-size:12px;color:#666;padding:14px}
+.footer a{color:#6d28d9;cursor:pointer;text-decoration:underline;margin:0 6px;font-weight:700}
+.chat-input{display:flex;gap:8px;margin-top:12px}
+.chat-input input{flex:1;padding:11px;border:1px solid #ddd;border-radius:20px;outline:none}
 </style>
 </head>
 <body>
-<div class="phone">
-<div class="top"><div class="top-row"><div class="logo"><span class="c">👑C</span>ASTUS<small>CONNECT</small></div><div style="display:flex;gap:10px"><div class="icon">🔔<span class="badge">3</span></div><div class="icon" onclick="show('chat')">💬<span class="badge">5</span></div></div></div><div class="search-row"><div class="search">🔍 <input id="search" placeholder="Search Castus Connect..." onkeyup="searchPosts()"></div></div></div>
 
-<div id="view-feed">
-<div class="stories"><div class="story"><div class="story-img"><div style="background:#ddd;color:#4b0082">+</div></div><span>Your Story</span></div><div class="story"><div class="story-img"><div style="background:#ff8fab">A</div></div><span>Amara</span></div><div class="story"><div class="story-img"><div style="background:#4cc9f0">L</div></div><span>Liam</span></div><div class="story"><div class="story-img"><div style="background:#f4a261">S</div></div><span>Sofia</span></div><div class="story"><div class="story-img"><div style="background:#2a9d8f">N</div></div><span>Noah</span></div></div>
-<div class="card"><div class="composer"><div class="avatar">C</div><input id="postText" placeholder="What's on your mind, Castus?"></div><div class="post-actions"><button>🖼️ Photo</button><button>🎥 Video</button><button>😊 Feeling</button></div><button class="btn" style="width:100%;margin-top:10px" onclick="addPost()">Post 🚀</button></div>
+<div class="top">
+<div class="top-row">
+<div><div class="logo">CASTUS<i>Connect</i><div class="gold-line"></div></div></div>
+<div style="display:flex;gap:8px">
+<button class="top-btn" onclick="showPage('alerts')">🔔<span class="badge" id="notifBadge">3</span></button>
+<button class="top-btn" onclick="showPage('chat')">💬<span class="badge">2</span></button>
+</div>
+</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="stories">
+<div class="story" onclick="viewStory('Your Story')"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><b>Your Story</b></div>
+<div class="story" onclick="viewStory('Amina')"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><b>Amina</b></div>
+<div class="story" onclick="viewStory('Daniel K.')"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"><b>Daniel K.</b></div>
+<div class="story" onclick="viewStory('Grace')"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200"><b>Grace</b></div>
+<div class="story" onclick="viewStory('Emeka')"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"><b>Emeka</b></div>
+</div>
+
+<div class="card">
+<div class="post-top">
+<img class="ava" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200">
+<div class="post-input" onclick="document.getElementById('postText').focus()">What's on your mind, James?</div>
+</div>
+<div class="post-btns">
+<button onclick="pickPhoto()">🖼️ Photo</button>
+<button onclick="pickVideo()">🎥 Video</button>
+<button onclick="pickFeeling()">😊 Feeling</button>
+</div>
+<textarea id="postText" rows="2" placeholder="Write something..."></textarea>
+<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="photoPicked(this)">
+<button class="btn-purple" onclick="makePost()">Post 🚀</button>
+<p id="pickedInfo" style="font-size:13px;color:#6d28d9;margin-top:8px"></p>
+</div>
+
 <div id="feed"></div>
+
+<div class="card" id="post1">
+<div class="post-head">
+<img class="ava" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200">
+<div><b>Chiamaka Okafor ✅</b><br><small>2 hrs • 🌍</small></div>
+</div>
+<p style="margin-top:10px;line-height:1.6">Happy Birthday to my amazing sister! 🎉💜<br>Wishing you a year filled with love, joy, good health and everything you deserve. So grateful for you! 🥂✨<br><b style="color:#6d28d9">#BirthdayGirl #FamilyFirst</b></p>
+<img class="post-img" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800">
+<span class="tag">🎁 Chiamaka's Birthday • Lagos</span>
+<p style="font-size:13px;color:#555;margin-top:10px">👍❤️ <span id="likeCount1">248</span> • 32 Comments • 18 Shares</p>
+<div class="like-row">
+<button onclick="toggleLike(this,'likeCount1')">👍 Like</button>
+<button onclick="doComment(this)">💬 Comment</button>
+<button onclick="doShare()">↗️ Share</button>
+</div>
+<div class="comments" style="font-size:13px;color:#444;margin-top:8px"></div>
 </div>
 
-<div id="view-chat" class="chatbox"><h3>💬 Messages + 📞 Calls</h3><p style="font-size:13px;color:#777;margin-top:5px">Tap 📞 for Audio Call, 🎥 for Video Call. No disappearing message ✅</p><div id="chatList" style="margin-top:10px"></div><div id="messages" style="max-height:260px;overflow-y:auto;margin-top:12px"></div><div style="display:flex;gap:8px;margin-top:10px"><input id="chatInput" placeholder="Type message..." style="flex:1;padding:11px;border-radius:20px;border:1px solid #ddd"><button class="btn" onclick="sendMsg()">Send</button></div></div>
-<div id="view-friends" class="chatbox"><h3>👥 Friends — Call Anyone</h3><div id="friendsList" style="margin-top:10px"></div></div>
-<div id="view-profile" class="chatbox"><div style="text-align:center"><div class="avatar" style="width:90px;height:90px;font-size:40px;margin:auto">C</div><h2>Engr. Agukwe Chinedu Castus</h2><p style="color:#777">Founder • Castus Apps</p><p style="margin:10px">Let's Grow Together 🚀</p></div></div>
+<div class="card">
+<div class="post-head">
+<img class="ava" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200">
+<div><b>Emeka Okonkwo</b><br><small>5 hrs • Lagos</small></div>
+</div>
+<p style="margin-top:10px">New site progress in Ikorodu. Castus Connect keeps family updated! 🏗️</p>
+<p style="font-size:13px;color:#555;margin-top:10px">👍❤️ <span>86</span> • 12 Comments</p>
+<div class="like-row"><button onclick="toggleLike(this)">👍 Like</button><button onclick="doComment(this)">💬 Comment</button><button onclick="doShare()">↗️ Share</button></div>
+<div class="comments" style="font-size:13px;color:#444;margin-top:8px"></div>
+</div>
 </div>
 
-<!-- CALL SCREEN - VIDEO + AUDIO -->
-<div id="callScreen">
-<div class="call-top"><div><b id="callName">Amara Okafor</b><br><small id="callLoc">LAGOS, NIGERIA • HD • ENCRYPTED 🔒</small></div><div class="pill" id="callTimerTop">00:00</div></div>
-
-<!-- VIDEO MODE -->
-<div id="videoMode">
-<div class="video-area"><video id="remoteVideo" autoplay playsinline></video><div class="video-timer" id="videoTimer">00:00 • HD</div><div class="video-name" id="videoName">Amara Okafor</div><div class="self-view"><video id="localVideo" autoplay playsinline muted></video></div></div>
-<p id="videoStatus" style="text-align:center;margin:10px;color:#FFD700">Connecting...</p>
+<!-- FRIENDS -->
+<div id="friends" class="page">
+<div class="card"><h3>Friend Requests</h3><div class="row" style="margin-top:12px"><img class="ava" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"><div style="flex:1"><b>Tobi A.</b><br><small>2 mutual friends</small></div><button class="btn-small" onclick="acceptFriend(this)">Accept</button><button class="btn-grey" onclick="this.parentElement.remove()">Decline</button></div></div>
+<div class="card"><h3>Your Friends</h3><p style="margin-top:10px">👩 Chiamaka Okafor — <a href="#" onclick="showPage('chat');return false">Message</a></p><p style="margin-top:10px">👨 Emeka Okonkwo — <a href="#" onclick="showPage('chat');return false">Message</a></p><p style="margin-top:10px">👩 Amina Bello — <a href="#" onclick="showPage('chat');return false">Message</a></p><p style="margin-top:10px">👨 Daniel K. — <a href="#" onclick="showPage('chat');return false">Message</a></p></div>
 </div>
 
-<!-- AUDIO MODE -->
-<div id="audioMode" style="display:none">
-<div class="audio-center"><p style="font-size:12px;letter-spacing:3px;color:#FFD700">AUDIO CALL • HD</p><div class="audio-avatar"><div id="audioAvatarLetter">A</div></div><h2 id="audioName" style="font-size:28px">Amara Okafor</h2><p id="audioTimer" style="font-size:20px;margin:6px 0">00:00</p><p style="color:#ccc;font-size:13px">Lagos, Nigeria</p><div class="wave"><span></span><span></span><span></span><span></span><span></span></div><p style="font-size:12px;color:#ccc">🔒 Encrypted • HD • Castus Connect</p></div>
+<!-- CHAT -->
+<div id="chat" class="page">
+<div class="card"><h3>Chats</h3>
+<div class="row" style="margin-top:12px;cursor:pointer" onclick="openChat('Chiamaka Okafor')"><img class="ava" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div style="flex:1"><b>Chiamaka</b><br><small>Hi brother! ❤️</small></div><b style="color:#ef4444">2</b></div>
+<div class="row" style="margin-top:12px;cursor:pointer" onclick="openChat('Emeka')"><img class="ava" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"><div style="flex:1"><b>Emeka</b><br><small>Site don reach stage 2</small></div></div>
+<div class="row" style="margin-top:12px;cursor:pointer" onclick="openChat('Family Group')"><img class="ava" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200"><div style="flex:1"><b>Family Group</b><br><small>Mum: Happy Sunday!</small></div></div>
+</div>
+<div class="card"><h3 id="chatTitle">Select a chat above</h3><div id="chatBox" style="margin-top:10px;font-size:14px;line-height:1.6;min-height:60px;background:#f9f5ff;padding:10px;border-radius:12px">Your messages go show here.</div>
+<div class="chat-input"><input id="chatInput" placeholder="Type message..."><button class="btn-small" onclick="sendChat()">Send</button></div></div>
 </div>
 
-<div class="call-controls">
-<div class="ctl"><button onclick="toggleMic(this)">🎤</button><span>Mute</span></div>
-<div class="ctl" id="camCtl"><button onclick="toggleCam(this)">📷</button><span>Camera</span></div>
-<div class="ctl"><button onclick="alert('Speaker ON 🔊')">🔊</button><span>Speaker</span></div>
-<div class="ctl"><button onclick="alert('Keypad')">🔢</button><span>Keypad</span></div>
-<div class="ctl"><button onclick="alert('Bluetooth connected')">🎧</button><span>Bluetooth</span></div>
-<div class="ctl end"><button onclick="endCall()">📞</button><span>End Call</span></div>
-</div>
-<div class="call-bottom">CASTUS CONNECT • Free • Secure • No Disappearing Message</div>
+<!-- ALERTS -->
+<div id="alerts" class="page">
+<div class="card"><h3>Notifications</h3>
+<p style="margin-top:12px">❤️ Chiamaka liked your post</p>
+<p style="margin-top:10px">💬 Emeka commented: Nice one!</p>
+<p style="margin-top:10px">👥 Tobi sent you a friend request</p>
+<button class="btn-small" style="margin-top:12px" onclick="clearNotif()">Mark all as read</button></div>
 </div>
 
-<div class="bottom"><button onclick="show('feed')">🏠<span>Home</span></button><button onclick="show('friends')">👥<span>Friends</span></button><button onclick="show('chat')">💬<span>Chat</span></button><button class="plus" onclick="show('feed')">+</button><button onclick="alert('3 Notifications')">🔔<span>Alerts</span></button><button onclick="show('profile')">👤<span>Profile</span></button></div>
+<!-- PROFILE -->
+<div id="profile" class="page">
+<div class="card" style="text-align:center"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #fbbf24"><h3 style="margin-top:10px">James Patrick</h3><p style="color:#666">Enugu • Founder of Castus</p><button class="btn-purple" onclick="editProfile()">Edit Profile</button></div>
+<div class="card"><p><b>About:</b> Building Castus Connect for family & friends.</p><p style="margin-top:12px"><b>Posts:</b> 24 • <b>Friends:</b> 148 • <b>Followers:</b> 312</p></div>
+<div class="footer"><a onclick="openModal('privacyModal')">Privacy Policy</a> | <a onclick="openModal('termsModal')">Terms of Service</a><p style="margin-top:8px">© 2026 Castus Connect</p></div>
+</div>
+
+<div class="nav">
+<button class="active" onclick="showPage('home',this)"><b>🏠</b>Home</button>
+<button onclick="showPage('friends',this)"><b>👥</b>Friends</button>
+<button onclick="showPage('chat',this)"><b>💬</b>Chat<span class="badge" style="top:-2px;right:6px">2</span></button>
+<button onclick="showPage('alerts',this)"><b>🔔</b>Alerts<span class="badge" style="top:-2px;right:6px">3</span></button>
+<button onclick="showPage('profile',this)"><b>👤</b>Profile</button>
+</div>
+
+<!-- PRIVACY -->
+<div class="modal" id="privacyModal"><div class="modal-box">
+<h3>Privacy Policy</h3>
+<p>Castus Connect respects your privacy. We collect only what is needed to run the app.</p>
+<p><b>What we collect:</b> Your name, profile photo, posts, messages you send, and friend list you create.</p>
+<p><b>What we do NOT collect:</b> We do NOT collect your password, Pi passphrase, private keys, or bank details. Never share them with anyone.</p>
+<p><b>How we use data:</b> To show your feed, show your profile, deliver your chats, and show notifications.</p>
+<p><b>Sharing:</b> We do not sell your data. Your posts are only visible to your friends and people you share with.</p>
+<p><b>Your control:</b> You can delete your post anytime, remove a friend, and leave a group.</p>
+<p><b>Contact:</b> For privacy requests, contact Castus Connect support inside the app.</p>
+<button class="btn-purple" onclick="closeModal('privacyModal')">Close</button>
+</div></div>
+
+<!-- TERMS -->
+<div class="modal" id="termsModal"><div class="modal-box">
+<h3>Terms of Service</h3>
+<p><b>1. Service:</b> Castus Connect is a social app to chat with family and friends, share posts, stories, photos and videos.</p>
+<p><b>2. Your Account:</b> You are responsible for what you post. Use your real name and be kind.</p>
+<p><b>3. Rules:</b> No hate speech, no bullying, no fake news, no impersonation, no porn, no scam.</p>
+<p><b>4. Content:</b> You own your posts. By posting, you allow Castus Connect to show them to your friends.</p>
+<p><b>5. Safety:</b> Do not share your password or private keys. Castus will never ask for them.</p>
+<p><b>6. Changes:</b> We may update these terms. Continued use means you accept the updated terms.</p>
+<button class="btn-purple" onclick="closeModal('termsModal')">Close</button>
+</div></div>
 
 <script>
-let posts=JSON.parse(localStorage.getItem('cc_posts')||'null')||[{name:'Castus Apps',time:'2h',text:'Welcome to Castus Connect! Now with AUDIO + VIDEO CALLS 📞🎥 No WhatsApp needed!',likes:45,comments:[],img:''}];
-let friends=[{n:'Amara Okafor',r:'Family • Awka'},{n:'Obinna Eze',r:'Business'},{n:'Sister Ngozi',r:'Family'},{n:'Chiamaka',r:'UNIZIK'}];
-let chats=JSON.parse(localStorage.getItem('cc_chats')||'{}'); let cur='Amara Okafor'; let stream=null; let micOn=true, camOn=true; let callInterval=null, callSec=0;
-function save(){localStorage.setItem('cc_posts',JSON.stringify(posts));localStorage.setItem('cc_chats',JSON.stringify(chats));}
-function render(){document.getElementById('feed').innerHTML=posts.map((p,i)=>`<div class="card"><div class="post-head"><div class="avatar">${p.name[0]}</div><div><b>${p.name} ✅</b><div style="font-size:12px;color:#777">${p.time}</div></div></div><p style="margin-top:10px">${p.text}</p><div class="counts"><span>👍 ${p.likes}</span><span>${p.comments.length} comments</span></div><div class="like-row"><button onclick="like(${i})">👍 Like</button><button>💬 Comment</button><button>↗️ Share</button></div></div>`).join('');
-document.getElementById('friendsList').innerHTML=friends.map(f=>`<div style="display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #eee"><div class="avatar">${f.n[0]}</div><div style="flex:1"><b>${f.n}</b><div style="font-size:12px;color:#777">${f.r} • 🟢 Online</div></div><button class="call-btn audio" onclick="startCall('${f.n}','Audio Call')">📞</button><button class="call-btn video" onclick="startCall('${f.n}','Video Call')">🎥</button></div>`).join('');
-document.getElementById('chatList').innerHTML=friends.map(f=>`<div style="display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #eee"><div class="avatar">${f.n[0]}</div><div style="flex:1" onclick="openChat('${f.n}')"><b>${f.n}</b><div style="font-size:12px;color:#777">Tap to chat</div></div><button class="call-btn audio" onclick="startCall('${f.n}','Audio Call')">📞</button><button class="call-btn video" onclick="startCall('${f.n}','Video Call')">🎥</button></div>`).join('');}
-function addPost(){let t=document.getElementById('postText').value.trim(); if(!t) return; posts.unshift({name:'Engr. Agukwe Chinedu Castus',time:'Just now',text:t,likes:0,comments:[]}); save(); render(); document.getElementById('postText').value='';}
-function like(i){posts[i].likes++; save(); render();}
-function searchPosts(){let q=document.getElementById('search').value.toLowerCase(); document.querySelectorAll('#feed .card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none');}
-function openChat(n){cur=n; show('chat'); renderMsgs();}
-function renderMsgs(){let a=chats[cur]||[]; document.getElementById('messages').innerHTML=a.map(m=>`<div class="msg ${m.me?'me':'them'}">${m.text}</div>`).join('')||'<p style="color:#777">Chat with '+cur+' — All chats save forever ✅</p>';}
-function sendMsg(){let inp=document.getElementById('chatInput'); let v=inp.value.trim(); if(!v) return; if(!chats[cur]) chats[cur]=[]; chats[cur].push({text:v,me:true}); save(); inp.value=''; renderMsgs();}
-function show(tab){['feed','chat','friends','profile'].forEach(t=>{let el=document.getElementById('view-'+t); if(el) el.style.display=t===tab?'block':'none';}); if(tab==='feed') document.getElementById('view-feed').style.display='block'; else document.getElementById('view-feed').style.display='none';}
-function fmt(s){let m=Math.floor(s/60), ss=s%60; return (m<10?'0'+m:m)+':'+(ss<10?'0'+ss:ss));}
-function startTimer(){callSec=0; clearInterval(callInterval); callInterval=setInterval(()=>{callSec++; document.getElementById('callTimerTop').innerText=fmt(callSec); document.getElementById('videoTimer').innerText=fmt(callSec)+' • HD'; document.getElementById('audioTimer').innerText=fmt(callSec);},1000);}
-async function startCall(name,type){
-  cur=name; let isVideo=type==='Video Call';
-  document.getElementById('callName').innerText=name; document.getElementById('videoName').innerText=name; document.getElementById('audioName').innerText=name; document.getElementById('audioAvatarLetter').innerText=name[0];
-  document.getElementById('callScreen').style.display='block';
-  document.getElementById('callScreen').className = isVideo?'video-mode':'audio-mode';
-  document.getElementById('videoMode').style.display=isVideo?'block':'none';
-  document.getElementById('audioMode').style.display=isVideo?'none':'block';
-  document.getElementById('camCtl').style.display=isVideo?'block':'none';
-  document.getElementById('videoStatus').innerText='Ringing '+name+'...';
-  startTimer();
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:isVideo,audio:true});
-    document.getElementById('localVideo').srcObject=stream; document.getElementById('remoteVideo').srcObject=stream;
-    setTimeout(()=>{document.getElementById('videoStatus').innerText='✅ Connected! '+type+' with '+name;},2000);
-  }catch(e){ document.getElementById('videoStatus').innerText='⚠️ Please Allow Camera / Mic permission'; alert('Please allow Camera & Mic for Castus Connect calls'); }
+let currentChat='Chiamaka Okafor';
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+window.scrollTo(0,0);
 }
-function toggleMic(btn){ if(!stream) return; micOn=!micOn; stream.getAudioTracks().forEach(t=>t.enabled=micOn); btn.innerText=micOn?'🎤':'🔇'; }
-function toggleCam(btn){ if(!stream) return; camOn=!camOn; stream.getVideoTracks().forEach(t=>t.enabled=camOn); btn.innerText=camOn?'📷':'🚫📷'; }
-function endCall(){ if(stream) stream.getTracks().forEach(t=>t.stop()); clearInterval(callInterval); document.getElementById('callScreen').style.display='none'; alert('Call ended ✅ Duration: '+fmt(callSec)+' — Call log saved'); }
-render(); renderMsgs();
+function makePost(){
+let t=document.getElementById('postText').value.trim();
+let info=document.getElementById('pickedInfo').innerText;
+if(!t && !info){alert('Write something first or add photo');return;}
+let d=document.createElement('div');d.className='card';
+d.innerHTML='<div class="post-head"><img class="ava" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><div><b>James Patrick</b><br><small>Just now • 🌍</small></div></div><p style="margin-top:10px">'+t+'</p><p style="font-size:13px;color:#6d28d9">'+info+'</p><div class="like-row"><button onclick="toggleLike(this)">👍 Like</button><button onclick="doComment(this)">💬 Comment</button><button onclick="doShare()">↗️ Share</button></div><div class="comments" style="font-size:13px;color:#444;margin-top:8px"></div>';
+document.getElementById('feed').prepend(d);
+document.getElementById('postText').value='';document.getElementById('pickedInfo').innerText='';
+alert('Posted! ✅');
+}
+function toggleLike(btn,spanId){
+let liked=btn.classList.toggle('liked');
+btn.innerText=liked?'❤️ Liked':'👍 Like';
+if(spanId){let el=document.getElementById(spanId);el.innerText=parseInt(el.innerText)+(liked?1:-1);}
+}
+function doComment(btn){
+let c=prompt('Write your comment:');if(!c)return;
+let card=btn.closest('.card');let box=card.querySelector('.comments');
+let p=document.createElement('p');p.innerText='You: '+c;p.style.marginTop='6px';box.appendChild(p);
+}
+function doShare(){alert('Shared to your feed! ✅');}
+function viewStory(name){alert('Viewing '+name+' story ❤️\nStory viewer working!');}
+function pickPhoto(){document.getElementById('photoInput').click();}
+function photoPicked(input){if(input.files.length){document.getElementById('pickedInfo').innerText='📷 Photo selected: '+input.files[0].name;}}
+function pickVideo(){let v=prompt('Paste video link or type video name:');if(v)document.getElementById('pickedInfo').innerText='🎥 Video: '+v;}
+function pickFeeling(){let f=prompt('How are you feeling? e.g Happy, Blessed, Grateful');if(f)document.getElementById('pickedInfo').innerText='😊 Feeling '+f;}
+function acceptFriend(btn){btn.innerText='Accepted ✅';btn.disabled=true;alert('Friend accepted!');}
+function openChat(name){currentChat=name;document.getElementById('chatTitle').innerText='Chat with '+name;document.getElementById('chatBox').innerHTML='<b>'+name+':</b> Hello! How are you?';}
+function sendChat(){let i=document.getElementById('chatInput');if(!i.value.trim())return;document.getElementById('chatBox').innerHTML+='<br><b>You:</b> '+i.value;i.value='';}
+function clearNotif(){document.getElementById('notifBadge').style.display='none';alert('All notifications marked as read ✅');}
+function editProfile(){let n=prompt('Enter new name:', 'James Patrick');if(n)alert('Profile updated to '+n+' ✅');}
+function openModal(id){document.getElementById(id).style.display='block';}
+function closeModal(id){document.getElementById(id).style.display='none';}
+window.onclick=function(e){if(e.target.className==='modal')e.target.style.display='none';}
 </script>
 </body>
 </html>
